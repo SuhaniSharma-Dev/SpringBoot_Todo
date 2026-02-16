@@ -3,10 +3,7 @@ package com.example.daily_tasks.controller;
 import com.example.daily_tasks.model.UserModel;
 import com.example.daily_tasks.service.UserService;
 import jakarta.validation.Valid;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -25,5 +22,16 @@ public class UserController {
     @GetMapping("/users")
     public List<UserModel> getUser(){
         return service.getUser();
+    }
+    //update
+    @PutMapping("/update/{id}")
+    public UserModel updateUser(@PathVariable String id, @RequestBody UserModel user){
+        return service.updateUser(id, user);
+    }
+    //delete
+    @DeleteMapping("/delete/{id}")
+    public String deleteUser(@PathVariable String id){
+        service.deleteUser(id);
+        return "Student deleted Successfully";
     }
 }

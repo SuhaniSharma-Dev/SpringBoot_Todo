@@ -24,4 +24,17 @@ public class TodoController {
     public List<TodoModel> getUserTasks(@PathVariable String userId){
         return service.getTasksByUserId(userId);
     }
+    //update task
+    @PutMapping("/{id}")
+    public TodoModel updateTask(
+            @PathVariable String id,
+            @RequestBody TodoModel task){
+        return service.updateTask(id, task);
+    }
+
+    //delete task
+    @DeleteMapping("/{id}")
+    public String deleteTask(@PathVariable String id){
+        return service.deleteTask(id);
+    }
 }
